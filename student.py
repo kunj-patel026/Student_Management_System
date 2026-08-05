@@ -1,0 +1,157 @@
+from file_handler import load_students, save_students
+students = load_students()
+def generate_student_id():
+
+    if len(students) == 0:
+        return "101"
+
+    last_id = int(students[-1]["id"])
+
+    return str(last_id + 1)
+
+
+# Add Student
+def add_student():
+
+    student_id = generate_student_id()
+
+    print(f"\nGenerated Student ID : {student_id}")
+
+    while True:
+        name = input("Enter Student Name: ").strip()
+
+        if name == "":
+            print("❌ Name cannot be empty.")
+        else:
+            break
+
+    while True:
+        age = input("Enter Student Age: ").strip()
+
+        if age.isdigit():
+            break
+        else:
+            print("❌ Age must be a number.")
+
+    while True:
+        course = input("Enter Course: ").strip()
+
+        if course == "":
+            print("❌ Course cannot be empty.")
+        else:
+            break
+
+    student = {
+        "id": student_id,
+        "name": name,
+        "age": age,
+        "course": course
+    }
+
+    students.append(student)
+    save_students(students)
+
+    print("\n✅ Student Added Successfully!")
+
+
+# View Students
+def view_students():
+
+    if len(students) == 0:
+        print("\nNo Students Found!")
+        return
+
+    print("\n========== STUDENT LIST ==========")
+
+    for student in students:
+
+        print(f"ID     : {student['id']}")
+        print(f"Name   : {student['name']}")
+        print(f"Age    : {student['age']}")
+        print(f"Course : {student['course']}")
+        print("-" * 35)
+
+
+# Search Student
+def search_student():
+
+    student_id = input("Enter Student ID to Search: ")
+
+    for student in students:
+
+        if student["id"] == student_id:
+
+            print("\nStudent Found\n")
+
+            print(f"ID     : {student['id']}")
+            print(f"Name   : {student['name']}")
+            print(f"Age    : {student['age']}")
+            print(f"Course : {student['course']}")
+
+            return
+
+    print("\nStudent Not Found!")
+
+
+# Update Student
+def update_student():
+
+    student_id = input("Enter Student ID to Update: ")
+
+    for student in students:
+
+        if student["id"] == student_id:
+
+            student["name"] = input("Enter New Name: ")
+            student["age"] = input("Enter New Age: ")
+            student["course"] = input("Enter New Course: ")
+            save_students(students)
+
+            print("\nStudent Updated Successfully!")
+
+            return
+
+    print("\nStudent Not Found!")
+
+
+# Delete Student
+def delete_student():
+
+    student_id = input("Enter Student ID to Delete: ")
+
+    for student in students:
+
+        if student["id"] == student_id:
+
+            students.remove(student)
+            save_students(students)
+
+            print("\nStudent Deleted Successfully!")
+
+            return
+
+    print("\nStudent Not Found!")
+
+
+# Delete Student
+def delete_student():
+
+    student_id = input("Enter Student ID to Delete: ")
+
+    for student in students:
+
+        if student["id"] == student_id:
+
+            students.remove(student)
+            save_students(students)
+
+            print("\nStudent Deleted Successfully!")
+
+            return
+
+    print("\nStudent Not Found!")
+
+
+# Total Students
+def total_students():
+    print(f"\nTotal Students : {len(students)}")

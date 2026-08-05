@@ -1,44 +1,68 @@
 # 🎓 Student Management System
 
-A simple Student Management System built using Python.
+A simple Student Management System built using Python and CSV File Handling.
 
 ## Features
 
 - Add Student
-- View Students
+- View All Students
 - Search Student
 - Update Student
 - Delete Student
-- Auto Student ID
+- Auto Generate Student ID
+- Total Students Count
 - CSV File Storage
-- Input Validation
-- Total Students
 
 ## Technologies Used
 
 - Python
-- CSV
+- CSV File Handling
 - VS Code
+- Git & GitHub
 
 ## Project Structure
 
+```
 Student_Management_System/
 │── main.py
 │── student.py
 │── file_handler.py
 │── students.csv
 │── README.md
+```
 
 ## How to Run
 
-1. Open the project in VS Code.
-2. Open Terminal.
-3. Run:
+1. Clone the repository
+
+```bash
+git clone https://github.com/kunj-patel026/Student_Management_System.git
+```
+
+2. Open the project folder
+
+3. Run the project
 
 ```bash
 python main.py
 ```
 
+## Sample Menu
+
+```
+1. Add Student
+2. View Students
+3. Search Student
+4. Update Student
+5. Delete Student
+6. Total Students
+7. Exit
+```
+
 ## Author
 
-Kunj Patel
+**Kunj Patel**
+
+MCA Graduate | Learning Data Engineering
+
+⭐ If you like this project, don't forget to Star this repository.

@@ -22,6 +22,8 @@ def add_student():
 
         if name == "":
             print("❌ Name cannot be empty.")
+        elif not name.replace(" ","").isalpha():
+            print("❌Name cannot be numbers")
         else:
             break
 
@@ -29,7 +31,11 @@ def add_student():
         age = input("Enter Student Age: ").strip()
 
         if age.isdigit():
-            break
+            age = int(age)
+            if age>0:
+                break
+            else:
+                print("❌ Age must be greater than 0.")
         else:
             print("❌ Age must be a number.")
 
@@ -49,10 +55,11 @@ def add_student():
     }
 
     students.append(student)
-    input("\n Press Enter To continue")
+   
     save_students(students)
 
     print("\n✅ Student Added Successfully!")
+    input("\n Press Enter To continue")
 
 
 # View Students

@@ -49,6 +49,7 @@ def add_student():
     }
 
     students.append(student)
+    input("\n Press Enter To continue")
     save_students(students)
 
     print("\n✅ Student Added Successfully!")
@@ -71,6 +72,8 @@ def view_students():
         print(f"Course : {student['course']}")
         print("-" * 35)
 
+    input("\n Press Enter to Continue")
+
 
 # Search Student
 def search_student():
@@ -83,14 +86,19 @@ def search_student():
 
             print("\nStudent Found\n")
 
+
             print(f"ID     : {student['id']}")
             print(f"Name   : {student['name']}")
             print(f"Age    : {student['age']}")
             print(f"Course : {student['course']}")
+            input("\nPress Enter to Continue")
+
+
 
             return
 
     print("\nStudent Not Found!")
+    input("\nPress Enter to Continue")
 
 
 # Update Student
@@ -108,10 +116,12 @@ def update_student():
             save_students(students)
 
             print("\nStudent Updated Successfully!")
+            input("\nPress Enter to Continue")
 
             return
 
     print("\nStudent Not Found!")
+    input("\nPress Enter to Continue")
 
 
 # Delete Student
@@ -127,10 +137,12 @@ def delete_student():
             save_students(students)
 
             print("\nStudent Deleted Successfully!")
+            input("\nPress Enter to Continue")
 
             return
 
     print("\nStudent Not Found!")
+    input("\nPress Enter to Continue")
 
 
 # Delete Student
@@ -146,12 +158,15 @@ def delete_student():
             save_students(students)
 
             print("\nStudent Deleted Successfully!")
+            input("\nPress Enter to Continue")
 
             return
 
     print("\nStudent Not Found!")
+    input("\nPress Enter to Continue")
 
 
 # Total Students
 def total_students():
     print(f"\nTotal Students : {len(students)}")
+    input("\nPress Enter to Continue")

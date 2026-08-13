@@ -65,20 +65,19 @@ def add_student():
 # View Students
 def view_students():
 
-    if len(students) == 0:
+    if not students:
         print("\nNo Students Found!")
         return
 
-    print("\n========== STUDENT LIST ==========")
+    print("\n======================= STUDENT LIST ========================")
+    print("+----------+--------------------+--------+--------------------+")
+    print(f"| {'ID':<8} | {'Name':<18} | {'Age':<6} | {'Course':<18} |")
+    print("+----------+--------------------+--------+--------------------+")
+
 
     for student in students:
-
-        print(f"ID     : {student['id']}")
-        print(f"Name   : {student['name']}")
-        print(f"Age    : {student['age']}")
-        print(f"Course : {student['course']}")
-        print("-" * 35)
-
+       print(f"| {student['id']:<8} | {student['name']:<18} | {student['age']:<6} | {student['course']:<18} |")
+    print("+----------+--------------------+--------+--------------------+")
     input("\n Press Enter to Continue")
 
 

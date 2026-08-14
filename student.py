@@ -84,28 +84,78 @@ def view_students():
 # Search Student
 def search_student():
 
-    student_id = input("Enter Student ID to Search: ")
+    search = int(input(
+        "How do you want to search?\n"
+        "1. By ID\n"
+        "2. By Name\n"
+        "3. By Age\n"
+        "4. By Course\n"
+    ))
 
-    for student in students:
+    if search not in range(1, 5):
+        print("Choose a valid option")
+        return
 
-        if student["id"] == student_id:
+    found = False
 
-            print("\nStudent Found\n")
+    if search == 1:
+        student_id = input("Enter Student ID to Search: ")
 
+        for student in students:
+            if student["id"] == student_id:
+                found = True
 
-            print(f"ID     : {student['id']}")
-            print(f"Name   : {student['name']}")
-            print(f"Age    : {student['age']}")
-            print(f"Course : {student['course']}")
-            input("\nPress Enter to Continue")
+                print(f"| {'ID':<8} | {'Name':<18} | {'Age':<6} | {'Course':<18} |")
+                print("+----------+--------------------+--------+--------------------+")
+                print(f"| {student['id']:<8} | {student['name']:<18} | {student['age']:<6} | {student['course']:<18} |")
+                print("+----------+--------------------+--------+--------------------+")
 
+    elif search == 2:
+        name = input("Enter Student Name to Search: ")
 
+        print(f"| {'ID':<8} | {'Name':<18} | {'Age':<6} | {'Course':<18} |")
+        print("+----------+--------------------+--------+--------------------+")
 
-            return
+        for student in students:
+            if student["name"].lower() == name.lower():
+                found = True
 
-    print("\nStudent Not Found!")
+                print(f"| {student['id']:<8} | {student['name']:<18} | {student['age']:<6} | {student['course']:<18} |")
+
+        print("+----------+--------------------+--------+--------------------+")
+
+    elif search == 3:
+        age = int(input("Enter Student Age to Search: "))
+
+        print(f"| {'ID':<8} | {'Name':<18} | {'Age':<6} | {'Course':<18} |")
+        print("+----------+--------------------+--------+--------------------+")
+
+        for student in students:
+            if student["age"] == age:
+                found = True
+
+                print(f"| {student['id']:<8} | {student['name']:<18} | {student['age']:<6} | {student['course']:<18} |")
+
+        print("+----------+--------------------+--------+--------------------+")
+
+    elif search == 4:
+        course = input("Enter Student Course to Search: ")
+
+        print(f"| {'ID':<8} | {'Name':<18} | {'Age':<6} | {'Course':<18} |")
+        print("+----------+--------------------+--------+--------------------+")
+
+        for student in students:
+            if student["course"].lower() == course.lower():
+                found = True
+
+                print(f"| {student['id']:<8} | {student['name']:<18} | {student['age']:<6} | {student['course']:<18} |")
+
+        print("+----------+--------------------+--------+--------------------+")
+
+    if not found:
+        print("\nStudent Not Found!")
+
     input("\nPress Enter to Continue")
-
 
 # Update Student
 def update_student():

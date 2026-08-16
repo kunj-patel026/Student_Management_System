@@ -217,6 +217,7 @@ def update_student():
 
 
 # Delete Student
+# Delete Student
 def delete_student():
 
     student_id = input("Enter Student ID to Delete: ")
@@ -225,17 +226,34 @@ def delete_student():
 
         if student["id"] == student_id:
 
-            students.remove(student)
-            save_students(students)
+            print("\nStudent Found:")
+            print(f"ID     : {student['id']}")
+            print(f"Name   : {student['name']}")
+            print(f"Age    : {student['age']}")
+            print(f"Course : {student['course']}")
 
-            print("\nStudent Deleted Successfully!")
+            while True:
+                confirm = input("\nAre you sure you want to delete this student? (y/n): ").strip().lower()
+
+                if confirm == "y":
+                    students.remove(student)
+                    save_students(students)
+
+                    print("\n✅ Student Deleted Successfully!")
+                    break
+
+                elif confirm == "n":
+                    print("\n❌ Delete cancelled.")
+                    break
+
+                else:
+                    print("❌ Please enter 'y' for yes or 'n' for no.")
+
             input("\nPress Enter to Continue")
-
             return
 
-    print("\nStudent Not Found!")
+    print("\n❌ Student Not Found!")
     input("\nPress Enter to Continue")
-
 
 
 # Total Students

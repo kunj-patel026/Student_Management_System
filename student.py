@@ -158,6 +158,7 @@ def search_student():
     input("\nPress Enter to Continue")
 
 # Update Student
+# Update Student
 def update_student():
 
     student_id = input("Enter Student ID to Update: ")
@@ -166,17 +167,52 @@ def update_student():
 
         if student["id"] == student_id:
 
-            student["name"] = input("Enter New Name: ")
-            student["age"] = input("Enter New Age: ")
-            student["course"] = input("Enter New Course: ")
+            # Update Name
+            while True:
+                name = input("Enter New Name: ").strip()
+
+                if name == "":
+                    print("❌ Name cannot be empty.")
+                elif not name.replace(" ", "").isalpha():
+                    print("❌ Name cannot contain numbers.")
+                else:
+                    break
+
+            # Update Age
+            while True:
+                age = input("Enter New Age: ").strip()
+
+                if age.isdigit():
+                    age = int(age)
+
+                    if age > 0:
+                        break
+                    else:
+                        print("❌ Age must be greater than 0.")
+                else:
+                    print("❌ Age must be a number.")
+
+            # Update Course
+            while True:
+                course = input("Enter New Course: ").strip()
+
+                if course == "":
+                    print("❌ Course cannot be empty.")
+                else:
+                    break
+
+            student["name"] = name
+            student["age"] = age
+            student["course"] = course
+
             save_students(students)
 
-            print("\nStudent Updated Successfully!")
+            print("\n✅ Student Updated Successfully!")
             input("\nPress Enter to Continue")
 
             return
 
-    print("\nStudent Not Found!")
+    print("\n❌ Student Not Found!")
     input("\nPress Enter to Continue")
 
 
@@ -200,26 +236,6 @@ def delete_student():
     print("\nStudent Not Found!")
     input("\nPress Enter to Continue")
 
-
-# Delete Student
-def delete_student():
-
-    student_id = input("Enter Student ID to Delete: ")
-
-    for student in students:
-
-        if student["id"] == student_id:
-
-            students.remove(student)
-            save_students(students)
-
-            print("\nStudent Deleted Successfully!")
-            input("\nPress Enter to Continue")
-
-            return
-
-    print("\nStudent Not Found!")
-    input("\nPress Enter to Continue")
 
 
 # Total Students
